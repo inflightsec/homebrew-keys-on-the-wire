@@ -13,8 +13,8 @@ class KeysOnTheWire < Formula
   # auto-bump bot (see .github/workflows/bump.yml) after each PyPI release.
   # The sdist ships the daemon's hash-pinned `requirements.lock`, so `def
   # install` pins every dependency from it; no `resource` stanzas are needed.
-  url "https://files.pythonhosted.org/packages/4a/fb/40ffc9d245ecda866e0462d35f84f54fa7a0be6df80bd339ada2feb450d6/keys_on_the_wire-1.1.1.tar.gz"
-  sha256 "429560de8b5482aa8cf106185c73a7abdb0c5add81624380d68fa34f3499fdaf"
+  url "https://files.pythonhosted.org/packages/28/1c/8c8a4595c9a0973b9966ce9b53a48fab9393f5dc8961cd263bc4f7a8c9fd/keys_on_the_wire-1.2.0.tar.gz"
+  sha256 "bb057d7a3de356a5a767484f97527a8d2dffc9a047e35fc64aea71497975fdeb"
   license "Apache-2.0"
 
   # Renamed from agent-vault-proxy in 1.0.0. Existing installs migrate via

@@ -19,7 +19,7 @@ permissions: {}
 
 jobs:
   brew-test-bot:
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: read
     timeout-minutes: 30
@@ -34,7 +34,9 @@ jobs:
       - name: Set up Homebrew
         run: |
           set -euo pipefail
-          # Homebrew is preinstalled on macos-14 runners.
+          # Homebrew is preinstalled on macos-15 runners. macos-14 was retired by
+          # GitHub, and a job asking for a retired image is cancelled in ~1s with
+          # zero steps run, which is how this job read as a failure on PR #21.
           brew --version
           brew update --quiet
 
@@ -44,6 +46,20 @@ jobs:
           mkdir -p "$(brew --repository)/Library/Taps/inflightsec"
           ln -s "$PWD" "$(brew --repository)/Library/Taps/inflightsec/homebrew-keys-on-the-wire"
           brew tap | grep inflightsec/keys-on-the-wire
+
+      - name: Trust this tap (it IS the code under test)
+        run: |
+          set -euo pipefail
+          # Homebrew refuses its developer commands against a third-party tap
+          # until the tap is trusted: "Refusing to load formula ... from
+          # untrusted tap". That is what failed the audit step on PR #21, while
+          # smoke.yml's `brew install` of the same symlinked tap passed, because
+          # the gate guards audit/style rather than install.
+          #
+          # Trusting here is safe and narrow: the tap is this very checkout, on
+          # an ephemeral runner that is thrown away after the job. It grants
+          # nothing on any real machine.
+          brew trust inflightsec/keys-on-the-wire
 
       - name: Audit formula (strict)
         run: |
